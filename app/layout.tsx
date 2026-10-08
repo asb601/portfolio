@@ -1,37 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Public_Sans, Martian_Mono } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
+const sans = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-archivo",
-  display: "swap",
-});
-
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-public-sans",
-  display: "swap",
-});
-
-const martianMono = Martian_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-martian",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0A0C0E",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFAFB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0E131A" },
+  ],
+  colorScheme: "light dark",
 };
 
 export const metadata: Metadata = {
   title: "A Sai Bharath — AI Backend Engineer",
   description:
-    "AI Backend Engineer building production LLM systems — RAG pipelines, hybrid retrieval, and a cost-aware planner gate. Ask this site anything.",
+    "AI backend engineer building production LLM systems: RAG pipelines, hybrid retrieval and agent workflows.",
   keywords: [
     "AI Backend Engineer",
     "LLM systems",
@@ -46,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "A Sai Bharath — AI Backend Engineer",
     description:
-      "Production LLM systems — RAG, hybrid retrieval, and a cost-aware planner gate. Ask this site anything.",
+      "AI backend engineer building production LLM systems: RAG pipelines, hybrid retrieval and agent workflows.",
     url: "https://portfolio.codeen.in.net",
     siteName: "A Sai Bharath",
     locale: "en_US",
@@ -56,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "A Sai Bharath — AI Backend Engineer",
     description:
-      "Production LLM systems — RAG, hybrid retrieval, and a cost-aware planner gate.",
+      "AI backend engineer building production LLM systems: RAG pipelines, hybrid retrieval and agent workflows.",
   },
 };
 
@@ -68,7 +57,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${archivo.variable} ${publicSans.variable} ${martianMono.variable}`}
+      className={sans.variable}
     >
       <body className="antialiased">{children}</body>
     </html>

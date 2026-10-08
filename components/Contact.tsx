@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Panel from "@/components/Panel";
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "sent" | "error";
+
+const EMAIL = "asb.bharath601@gmail.com";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -21,116 +22,58 @@ export default function Contact() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key:
-            process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "YOUR_ACCESS_KEY_HERE",
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
           subject: `Portfolio message from ${form.name}`,
           ...form,
         }),
       });
       const data = await res.json();
-      if (data.success) {
-        setStatus("success");
-        setForm({ name: "", email: "", message: "" });
-        setTimeout(() => setStatus("idle"), 6000);
-      } else throw new Error("failed");
+      if (!data.success) throw new Error("failed");
+      setStatus("sent");
+      setForm({ name: "", email: "", message: "" });
     } catch {
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 6000);
     }
   }
 
   return (
-    <Panel id="contact" label="Contact" index="05">
-      <div className="contact">
-        <div className="contact__aside">
-          <p className="lede">
-            Open to roles and interesting problems in AI backend and LLM
-            systems. Fastest way to reach me:
+    <section id="contact" className="contact">
+      <div className="wrap contact__inner">
+        <div className="contact__pitch">
+          <h2 className="contact__title">Hiring for an AI backend role?</h2>
+          <p>
+            Send me the role and a little context, and I&apos;ll reply by
+            email with what I&apos;d bring to it.
           </p>
-          <a href="mailto:asb.bharath601@gmail.com" className="contact__email">
-            asb.bharath601@gmail.com
-          </a>
-          <ul className="contact__links">
-            <li>
-              <span className="contact__lk">github</span>
-              <a
-                href="https://github.com/asb601"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="linkline"
-              >
-                github.com/asb601
-              </a>
-            </li>
-            <li>
-              <span className="contact__lk">linkedin</span>
-              <a
-                href="https://www.linkedin.com/in/a-sai-bharath/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="linkline"
-              >
-                a-sai-bharath
-              </a>
-            </li>
-          </ul>
+          <a className="contact__email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </div>
 
-        <form className="contact__form" onSubmit={onSubmit}>
-          <label className="field">
-            <span className="field__label">name</span>
-            <input
-              className="field__input"
-              name="name"
-              value={form.name}
-              onChange={onChange}
-              required
-              autoComplete="name"
-            />
+        <form className="form" onSubmit={onSubmit}>
+          <div className="form__row">
+            <label>
+              Name
+              <input name="name" value={form.name} onChange={onChange} required autoComplete="name" />
+            </label>
+            <label>
+              Email
+              <input type="email" name="email" value={form.email} onChange={onChange} required autoComplete="email" />
+            </label>
+          </div>
+          <label>
+            Message
+            <textarea name="message" value={form.message} onChange={onChange} required rows={5} />
           </label>
-          <label className="field">
-            <span className="field__label">email</span>
-            <input
-              className="field__input"
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={onChange}
-              required
-              autoComplete="email"
-            />
-          </label>
-          <label className="field">
-            <span className="field__label">message</span>
-            <textarea
-              className="field__input field__area"
-              name="message"
-              value={form.message}
-              onChange={onChange}
-              required
-              rows={5}
-            />
-          </label>
-          <button
-            className="btn btn--caution"
-            type="submit"
-            disabled={status === "sending"}
-            style={{ alignSelf: "flex-start" }}
-          >
-            {status === "sending" ? "sending…" : "Send message ↵"}
-          </button>
-          {status === "success" && (
-            <p className="contact__note contact__note--ok">
-              Sent — I&apos;ll get back to you soon.
+          <div className="form__foot">
+            <button className="btn btn--solid" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Sending…" : "Send message"}
+            </button>
+            <p className="form__status" aria-live="polite">
+              {status === "sent" && "Message sent. I'll reply by email."}
+              {status === "error" && `Message not sent. Email me at ${EMAIL} instead.`}
             </p>
-          )}
-          {status === "error" && (
-            <p className="contact__note contact__note--err">
-              Couldn&apos;t send. Email me directly at asb.bharath601@gmail.com.
-            </p>
-          )}
+          </div>
         </form>
       </div>
-    </Panel>
+    </section>
   );
 }
