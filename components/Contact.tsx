@@ -40,7 +40,8 @@ export default function Contact() {
     <section id="contact" className="contact">
       <div className="wrap contact__inner">
         <div className="contact__pitch">
-          <h2 className="contact__title">Hiring for an AI backend role?</h2>
+          <p className="label">04 · Contact</p>
+          <h2 className="contact__title">Hiring for an <em>AI backend</em> role?</h2>
           <p>
             Send me the role and a little context, and I&apos;ll reply by
             email with what I&apos;d bring to it.
